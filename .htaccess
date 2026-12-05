@@ -1,0 +1,12 @@
+# Lindungi file konfigurasi, dokumentasi, dan SQL dari akses browser langsung
+Options -Indexes
+
+<FilesMatch "^(composer\.(json|lock)|database\.sql|README\.md|\.gitignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

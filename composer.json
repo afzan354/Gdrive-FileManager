@@ -1,0 +1,20 @@
+{
+    "name": "riyul/docsdrive",
+    "description": "File manager minimal dengan Google Drive sebagai penyimpanan",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "google/apiclient": "^2.15"
+    },
+    "scripts": {
+        "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+    },
+    "extra": {
+        "google/apiclient-services": [
+            "Drive"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}
